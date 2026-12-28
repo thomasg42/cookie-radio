@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e6effa">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cookie Orders">
+  <title>Cookie orders | Cookie Radio</title>
+  <link rel="manifest" href="../baker.webmanifest">
+  <link rel="icon" href="../icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+  <main>
+    <form id="code-form" hidden novalidate>
+      <h1>Baker sign in</h1>
+      <label for="code">Baker code</label>
+      <input id="code" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="code-hint">
+      <p id="code-hint" class="lead">It is the number at the end of your private link.</p>
+      <p id="code-error" class="error" role="alert" hidden></p>
+      <button class="main">Open orders</button>
+    </form>
+
+    <div id="orders" hidden>
+      <section class="ask" id="ask" hidden aria-labelledby="ask-title">
+        <h2 id="ask-title">Would you like to get notifications?</h2>
+        <p id="ask-text">Your phone will tell you when a new cookie order comes in.</p>
+        <ol id="ask-steps" hidden>
+          <li>Tap the Share button in Safari.</li>
+          <li>Tap Add to Home Screen, then Add.</li>
+          <li>Open Cookie Orders from your Home Screen. It will ask you there.</li>
+        </ol>
+        <p id="ask-error" class="error" role="alert" hidden></p>
+        <button class="main" id="yes" type="button">Yes, notify me</button>
+        <button class="quiet" id="no" type="button">No notifications</button>
+      </section>
+
+      <h1 id="heading">Cookie orders</h1>
+      <p class="lead"><span id="bell"></span> <button class="link" id="bell-switch" type="button"></button></p>
+      <p id="trouble" class="error" role="status" hidden></p>
+      <div id="open"></div>
+      <details id="done-box" hidden><summary>Done</summary><div id="done"></div></details>
+    </div>
+  </main>
+  <noscript>This page needs JavaScript turned on.</noscript>
+  <script type="module" src="../js/baker.js"></script>
+</body>
+</html>
